@@ -1,0 +1,691 @@
+:root {
+  font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  --bg: #fdf7ff;
+  --card: #ffffffee;
+  --accent: #ff9cda;
+  --accent-2: #91c9ff;
+  --text: #3f2c4b;
+  --shadow: rgba(63, 44, 75, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #c9f0ff 0%, #fdf7ff 35%, #ffe6f6 100%);
+  color: var(--text);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  top: 3vh;
+  right: 8vw;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4c2 0%, #ffd05d 60%, #ffb347 100%);
+  box-shadow: 0 0 50px rgba(255, 224, 138, 0.8);
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 200px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50px;
+  box-shadow: 30px 20px 0 rgba(255, 255, 255, 0.8),
+    -40px 10px 0 rgba(255, 255, 255, 0.75);
+  animation: float 18s linear infinite;
+}
+
+.cloud-one {
+  top: 12vh;
+  left: -10vw;
+  animation-delay: 0s;
+}
+
+.cloud-two {
+  top: 22vh;
+  left: 60vw;
+  animation-duration: 22s;
+}
+
+.app {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.pet-card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 1.2rem;
+  box-shadow: 0 24px 40px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card:active {
+  transform: scale(0.98);
+}
+
+.pet-card:hover {
+  box-shadow: 0 32px 50px rgba(63, 44, 75, 0.2);
+}
+
+.pet-card.tapped {
+  transform: scale(1.03);
+  box-shadow: 0 40px 60px rgba(255, 156, 218, 0.4);
+}
+
+.pet-portrait {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #fff, #fdf1ff);
+  overflow: hidden;
+}
+
+.pet-character {
+  position: relative;
+  width: 170px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center bottom;
+  animation: pet-bob 3.5s ease-in-out infinite;
+}
+
+.pet-character .pet-shadow {
+  position: absolute;
+  width: 100px;
+  height: 24px;
+  bottom: -6px;
+  border-radius: 50%;
+  background: rgba(63, 44, 75, 0.15);
+  filter: blur(2px);
+  animation: shadow-breathe 3.5s ease-in-out infinite;
+}
+
+.pet-character .eye,
+.pet-character .nose,
+.pet-character .mouth,
+.pet-character .whiskers,
+.pet-character .muzzle {
+  position: absolute;
+}
+
+.puppy-character .body {
+  position: absolute;
+  width: 140px;
+  height: 80px;
+  bottom: 28px;
+  border-radius: 50% 45% 35% 40%;
+  background: linear-gradient(180deg, #f4b96e 0%, #d2843c 100%);
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, 0.08);
+}
+
+.puppy-character .saddle {
+  position: absolute;
+  width: 120px;
+  height: 60px;
+  right: 0;
+  top: 10px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, #4f5a65, #2d3440);
+  opacity: 0.85;
+}
+
+.puppy-character .tail {
+  position: absolute;
+  width: 70px;
+  height: 14px;
+  right: -10px;
+  bottom: 72px;
+  background: #37414d;
+  border-radius: 20px;
+  transform-origin: left center;
+  animation: tail-wag 1s ease-in-out infinite;
+}
+
+.puppy-character .head {
+  position: absolute;
+  width: 80px;
+  height: 74px;
+  top: 20px;
+  left: 10px;
+  background: #f5c48d;
+  border-radius: 55% 45% 45% 50%;
+  box-shadow: inset -6px -8px 0 rgba(0, 0, 0, 0.08);
+}
+
+.puppy-character .ear {
+  position: absolute;
+  width: 32px;
+  height: 50px;
+  background: #f0ba7a;
+  border-radius: 40% 40% 10% 10%;
+  top: -30px;
+  box-shadow: inset -5px -5px 0 rgba(0, 0, 0, 0.08);
+}
+
+.puppy-character .ear.left {
+  left: 8px;
+  transform: rotate(-8deg);
+}
+
+.puppy-character .ear.right {
+  right: 8px;
+  transform: rotate(6deg);
+}
+
+.puppy-character .mask {
+  position: absolute;
+  width: 80px;
+  height: 46px;
+  top: 20px;
+  border-radius: 50% 50% 40% 40%;
+  background: #3d4755;
+  opacity: 0.8;
+}
+
+.puppy-character .eye {
+  width: 12px;
+  height: 18px;
+  border-radius: 50%;
+  background: #161822;
+  top: 36px;
+  animation: blink 4s ease-in-out infinite;
+}
+
+.puppy-character .eye.left {
+  left: 16px;
+}
+
+.puppy-character .eye.right {
+  right: 16px;
+}
+
+.puppy-character .snout {
+  position: absolute;
+  width: 46px;
+  height: 34px;
+  bottom: 4px;
+  left: 17px;
+  border-radius: 40% 40% 50% 50%;
+  background: #fbe0c1;
+}
+
+.puppy-character .snout .nose {
+  width: 20px;
+  height: 14px;
+  top: 6px;
+  left: 13px;
+  background: #2b2e38;
+  border-radius: 30% 30% 60% 60%;
+}
+
+.puppy-character .snout .mouth {
+  width: 34px;
+  height: 18px;
+  border-bottom: 4px solid #2b2e38;
+  bottom: 4px;
+  left: 6px;
+  border-radius: 0 0 50% 50%;
+}
+
+.puppy-character .leg {
+  position: absolute;
+  width: 28px;
+  height: 50px;
+  bottom: 0;
+  border-radius: 16px;
+  background: #f6c997;
+  box-shadow: inset -4px -6px 0 rgba(0, 0, 0, 0.08);
+  animation: puppy-step 1.2s ease-in-out infinite;
+}
+
+.puppy-character .leg.hind {
+  background: #e6a85e;
+  width: 32px;
+}
+
+.puppy-character .leg.hind.left {
+  right: 60px;
+  animation-delay: 0.1s;
+}
+
+.puppy-character .leg.hind.right {
+  right: 28px;
+  animation-delay: 0.3s;
+}
+
+.puppy-character .leg.front.left {
+  left: 18px;
+  animation-delay: 0.5s;
+}
+
+.puppy-character .leg.front.right {
+  left: 50px;
+  animation-delay: 0.7s;
+}
+
+.kitten-character {
+  width: 160px;
+  height: 140px;
+}
+
+.kitten-character .body {
+  position: absolute;
+  width: 120px;
+  height: 70px;
+  bottom: 32px;
+  border-radius: 50% 60% 35% 40%;
+  background: linear-gradient(180deg, #d7dde5 0%, #9ca5b2 100%);
+  box-shadow: inset -8px -12px 0 rgba(0, 0, 0, 0.08);
+}
+
+.kitten-character .stripe {
+  position: absolute;
+  height: 12px;
+  background: rgba(74, 82, 101, 0.5);
+  border-radius: 12px;
+}
+
+.kitten-character .stripe-one {
+  width: 70px;
+  top: 10px;
+  right: 6px;
+}
+
+.kitten-character .stripe-two {
+  width: 90px;
+  top: 28px;
+  right: 0;
+}
+
+.kitten-character .tail {
+  position: absolute;
+  width: 90px;
+  height: 18px;
+  right: -30px;
+  bottom: 82px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #828da0 0%, #bfc6d3 70%);
+  transform-origin: left center;
+  animation: cat-tail 1.3s ease-in-out infinite;
+}
+
+.kitten-character .head {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 26px;
+  left: 8px;
+  border-radius: 60% 60% 50% 50%;
+  background: #eef1f6;
+  box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+.kitten-character .ear {
+  position: absolute;
+  width: 30px;
+  height: 36px;
+  background: #dfe4ec;
+  border-radius: 40% 40% 10% 10%;
+  top: -22px;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.kitten-character .ear.left {
+  left: 2px;
+  transform: rotate(-10deg);
+}
+
+.kitten-character .ear.right {
+  right: 2px;
+  transform: rotate(12deg);
+}
+
+.kitten-character .eye {
+  width: 12px;
+  height: 18px;
+  background: #1c1f2b;
+  border-radius: 50%;
+  top: 34px;
+  animation: blink 4s ease-in-out infinite;
+}
+
+.kitten-character .eye.left {
+  left: 16px;
+}
+
+.kitten-character .eye.right {
+  right: 16px;
+}
+
+.kitten-character .nose {
+  width: 14px;
+  height: 12px;
+  background: #f28ba8;
+  border-radius: 60% 60% 50% 50%;
+  top: 46px;
+  left: 28px;
+}
+
+.kitten-character .muzzle {
+  width: 38px;
+  height: 26px;
+  background: #fff;
+  border-radius: 40% 40% 50% 50%;
+  top: 50px;
+  left: 16px;
+  border-bottom: 3px solid rgba(28, 31, 43, 0.3);
+}
+
+.kitten-character .mouth {
+  width: 20px;
+  height: 12px;
+  border-bottom: 3px solid rgba(28, 31, 43, 0.6);
+  bottom: 4px;
+  left: 9px;
+  border-radius: 0 0 50% 50%;
+}
+
+.kitten-character .whiskers {
+  width: 40px;
+  height: 20px;
+  top: 54px;
+  left: 15px;
+}
+
+.kitten-character .whiskers::before,
+.kitten-character .whiskers::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 2px;
+  background: rgba(28, 31, 43, 0.45);
+  top: 6px;
+  box-shadow: 0 8px 0 rgba(28, 31, 43, 0.35);
+}
+
+.kitten-character .whiskers::before {
+  right: 40px;
+}
+
+.kitten-character .whiskers::after {
+  left: 40px;
+}
+
+.kitten-character .leg {
+  position: absolute;
+  width: 26px;
+  height: 44px;
+  bottom: 0;
+  border-radius: 14px;
+  background: #e4e8ef;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.08);
+  animation: kitten-step 1.2s ease-in-out infinite;
+}
+
+.kitten-character .leg.hind {
+  background: #cdd3df;
+}
+
+.kitten-character .leg.hind.left {
+  right: 60px;
+  animation-delay: 0.2s;
+}
+
+.kitten-character .leg.hind.right {
+  right: 26px;
+  animation-delay: 0.4s;
+}
+
+.kitten-character .leg.front.left {
+  left: 18px;
+  animation-delay: 0.6s;
+}
+
+.kitten-character .leg.front.right {
+  left: 44px;
+  animation-delay: 0.8s;
+}
+
+.pet-info h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.mood {
+  margin: 0.2rem 0 0.6rem;
+  font-weight: 600;
+}
+
+.stats label {
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2e7ff;
+  margin-bottom: 0.5rem;
+}
+
+progress::-webkit-progress-bar {
+  background: #f2e7ff;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.actions button {
+  border: none;
+  border-radius: 16px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(255, 156, 218, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.actions button:active {
+  transform: translateY(2px);
+}
+
+.events {
+  margin-top: 2.5rem;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 40px var(--shadow);
+}
+
+.events ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.events li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed rgba(63, 44, 75, 0.15);
+  font-size: 0.95rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: rgba(63, 44, 75, 0.7);
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes blink {
+  0%,
+  45%,
+  100% {
+    transform: scaleY(1);
+  }
+  48%,
+  52% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pet-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.01);
+  }
+}
+
+@keyframes shadow-breathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scaleX(0.9);
+    opacity: 0.4;
+  }
+}
+
+@keyframes tail-wag {
+  0% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+  100% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes cat-tail {
+  0% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes puppy-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes kitten-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 640px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+  header,
+  .events {
+    text-align: left;
+  }
+}
