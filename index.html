@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тамаго-тутти: Щенок и Котёнок</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky">
+      <div class="sun"></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+    </div>
+    <main class="app">
+      <header>
+        <h1>Тамаго-тутти</h1>
+        <p>Нажимай на питомцев и помогай им оставаться счастливыми!</p>
+        <div class="scoreboard">
+          <div>Любовь: <span id="love-score">0</span></div>
+          <div>День: <span id="day-counter">1</span></div>
+        </div>
+      </header>
+
+      <section class="pets">
+        <article class="pet-card" data-pet="puppy">
+          <div class="pet-portrait puppy">
+            <div class="pet-character puppy-character">
+              <div class="pet-shadow"></div>
+              <div class="tail"></div>
+              <div class="body">
+                <div class="saddle"></div>
+              </div>
+              <div class="head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="mask"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="snout">
+                  <div class="nose"></div>
+                  <div class="mouth"></div>
+                </div>
+              </div>
+              <div class="leg hind left"></div>
+              <div class="leg hind right"></div>
+              <div class="leg front left"></div>
+              <div class="leg front right"></div>
+            </div>
+          </div>
+          <div class="pet-info">
+            <h2>Щенок Пончик</h2>
+            <p class="mood" id="puppy-mood">Выглядит радостно!</p>
+            <div class="stats">
+              <label>Сытость <span id="puppy-hunger">100</span>%</label>
+              <progress value="100" max="100" id="puppy-hunger-bar"></progress>
+              <label>Энергия <span id="puppy-energy">100</span>%</label>
+              <progress value="100" max="100" id="puppy-energy-bar"></progress>
+              <label>Чистота <span id="puppy-clean">100</span>%</label>
+              <progress value="100" max="100" id="puppy-clean-bar"></progress>
+            </div>
+            <div class="actions">
+              <button data-action="feed">Кормить</button>
+              <button data-action="play">Играть</button>
+              <button data-action="wash">Купать</button>
+              <button data-action="rest">Спать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pet-card" data-pet="kitten">
+          <div class="pet-portrait kitten">
+            <div class="pet-character kitten-character">
+              <div class="pet-shadow"></div>
+              <div class="tail"></div>
+              <div class="body">
+                <div class="stripe stripe-one"></div>
+                <div class="stripe stripe-two"></div>
+              </div>
+              <div class="head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="muzzle">
+                  <div class="mouth"></div>
+                </div>
+                <div class="whiskers"></div>
+              </div>
+              <div class="leg hind left"></div>
+              <div class="leg hind right"></div>
+              <div class="leg front left"></div>
+              <div class="leg front right"></div>
+            </div>
+          </div>
+          <div class="pet-info">
+            <h2>Котёнок Луна</h2>
+            <p class="mood" id="kitten-mood">Готова играть!</p>
+            <div class="stats">
+              <label>Сытость <span id="kitten-hunger">100</span>%</label>
+              <progress value="100" max="100" id="kitten-hunger-bar"></progress>
+              <label>Энергия <span id="kitten-energy">100</span>%</label>
+              <progress value="100" max="100" id="kitten-energy-bar"></progress>
+              <label>Чистота <span id="kitten-clean">100</span>%</label>
+              <progress value="100" max="100" id="kitten-clean-bar"></progress>
+            </div>
+            <div class="actions">
+              <button data-action="feed">Угощение</button>
+              <button data-action="play">Погладить</button>
+              <button data-action="wash">Причесать</button>
+              <button data-action="rest">Котосон</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="events">
+        <h3>События</h3>
+        <ul id="event-log"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>💛 Советы: поддерживай баланс показателей и копи любовь, нажимая на питомцев.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
